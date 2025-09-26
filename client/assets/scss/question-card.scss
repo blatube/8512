@@ -1,0 +1,204 @@
+@import 'variables';
+
+.question-card {
+  background: $background-primary;
+  border-radius: 12px;
+  box-shadow: $shadow-medium;
+  padding: 2rem;
+  margin: 2rem auto;
+  max-width: 800px;
+  transition: all 0.3s ease;
+  border: 1px solid $border-color;
+
+  &:hover {
+    box-shadow: $shadow-heavy;
+    transform: translateY(-2px);
+  }
+
+  // Заголовок вопроса
+  &__title {
+    color: $text-primary;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    line-height: 1.4;
+  }
+
+  // Контент вопроса
+  &__content {
+    color: $text-secondary;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  // Мета-информация
+  &__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid $border-color;
+    font-size: 0.875rem;
+    color: $text-secondary;
+  }
+
+  // Теги
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  &__tag {
+    background: $primary-light;
+    color: $text-light;
+    padding: 0.25rem 0.75rem;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 500;
+
+    &--secondary {
+      background: $secondary-light;
+    }
+
+    &--success {
+      background: $success-color;
+    }
+  }
+
+  // Статистика
+  &__stats {
+    display: flex;
+    gap: 1.5rem;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    &-icon {
+      color: $primary-color;
+    }
+
+    &-value {
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    &-label {
+      color: $text-secondary;
+    }
+  }
+
+  // Автор
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    &-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: $primary-color;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $text-light;
+      font-weight: 600;
+    }
+
+    &-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    &-name {
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    &-time {
+      font-size: 0.75rem;
+      color: $text-secondary;
+    }
+  }
+
+  // Адаптация для планшетов
+  @media (max-width: $tablet) {
+    padding: 1.5rem;
+    margin: 1.5rem auto;
+    max-width: 90%;
+
+    &__title {
+      font-size: 1.25rem;
+    }
+
+    &__meta {
+      flex-direction: column;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    &__stats {
+      order: 2;
+    }
+
+    &__author {
+      order: 1;
+    }
+  }
+
+  // Адаптация для мобильных
+  @media (max-width: $mobile) {
+    padding: 1rem;
+    margin: 1rem auto;
+    border-radius: 8px;
+
+    &__title {
+      font-size: 1.125rem;
+      margin-bottom: 0.75rem;
+    }
+
+    &__content {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    &__stats {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    &__stat {
+      justify-content: space-between;
+    }
+
+    &__tags {
+      gap: 0.25rem;
+    }
+
+    &__tag {
+      font-size: 0.7rem;
+      padding: 0.2rem 0.6rem;
+    }
+  }
+}
+
+// Центрирование карточки на странице
+.question-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: $background-secondary;
+
+  @media (max-width: $mobile) {
+    padding: 0.5rem;
+    align-items: flex-start;
+    min-height: auto;
+  }
+}

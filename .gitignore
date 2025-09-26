@@ -1,0 +1,9 @@
+.env
+nginx.conf
+.deploy.prod
+server/vendor
+client/node_modules
+client/.nuxt
+server/.env
+logs/
+.idea/
