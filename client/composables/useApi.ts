@@ -13,9 +13,12 @@ export async function useApi<T, R = null>(
   options: any = {},
   errorResponse = false,
 ): Promise<Response<T, R>> {
+    const token = useCookie('auth-token')
+
   const headers = {
     ...useRequestHeaders(['cookie']),
     ...options?.headers,
+    ...(token.value ? { 'Authorization': `Bearer ${token.value}` } : {}),
   };
   const config = useRuntimeConfig();
   const nuxtApp = useNuxtApp();

@@ -48,7 +48,7 @@
   const route = useRoute();
   const testIds = route.query['id[]'];
 
-  const { error } = useToast()
+  const { error } = useToast();
   const showCorrected = ref(false);
 
   const { data } = await useApi<InformaticsQuestion[]>('/informaticsTest', {

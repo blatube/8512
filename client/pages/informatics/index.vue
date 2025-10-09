@@ -24,7 +24,7 @@
   import {getTrueNumbers} from "~/lib/rest";
 
   const selectedCheckboxValues = ref<Record<string, boolean>>({});
-  const { data } = await useApi<InformaticsCategory[]>('/informaticsTestCategories');
+  const { data } = await useApi<InformaticsCategory[]>('/informaticsTest/categories?withCounters');
   data.forEach((category: InformaticsCategory) => {
     selectedCheckboxValues.value[category.id] = false;
   });

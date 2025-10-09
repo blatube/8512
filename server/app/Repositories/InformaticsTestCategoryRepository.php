@@ -4,8 +4,14 @@ namespace App\Repositories;
 
 use Illuminate\Support\Facades\DB;
 
-class InformaticsTesCategoryRepository
+class InformaticsTestCategoryRepository
 {
+    public function getCategories()
+    {
+        return DB::table("informatics_test_categories as ic")
+            ->get();
+    }
+
     public function getWithCounters()
     {
         return DB::table("informatics_test_categories as ic")
