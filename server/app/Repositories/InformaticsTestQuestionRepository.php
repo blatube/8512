@@ -18,7 +18,7 @@ class InformaticsTestQuestionRepository
 
     public function findByTitleContaining(string $query)
     {
-        return InformaticsTestQuestion::query()->where("title", 'like', '%' . $query . '%')->get();
+        return InformaticsTestQuestion::query()->where("title", 'like', '%' . $query . '%')->limit(2)->get();
     }
 
     public function create(int $categoryId, array $options): InformaticsTestQuestion

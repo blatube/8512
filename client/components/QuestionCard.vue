@@ -1,9 +1,11 @@
 <template>
   <div class="QuestionCard">
     <div class="QuestionCard__header">
-      <Transition name="fade" mode="out-in">
-      <h2 class="QuestionCard__title" :key="title">{{ title }}</h2>
-      </Transition>
+      <slot name="header">
+        <Transition name="fade" mode="out-in">
+        <h2 v-if="title" class="QuestionCard__title" :key="title">{{ title }}</h2>
+        </Transition>
+      </slot>
     </div>
 
     <div class="QuestionCard__content">
@@ -18,7 +20,7 @@
 
 <script setup lang="ts">
 interface Props {
-  title: string
+  title?: string
 }
 
 defineProps<Props>()

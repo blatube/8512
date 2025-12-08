@@ -24,6 +24,7 @@
   @include mobile {
     max-width: 480px;
     height: 100%;
+    padding: 0;
   }
 }
 </style>
